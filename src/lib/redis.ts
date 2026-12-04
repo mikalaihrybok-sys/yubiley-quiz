@@ -1,0 +1,52 @@
+import { Redis } from "@upstash/redis";
+import type { GameState } from "./types";
+import { GAME_KEY } from "./types";
+import { createInitialState } from "./game";
+
+function getRedis(): Redis | null {
+  const url =
+    process.env.KV_REST_API_URL ||
+    process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.REDIS_URL;
+  const token =
+    process.env.KV_REST_API_TOKEN ||
+    process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.REDIS_TOKEN;
+
+  if (!url || !token) return null;
+  return new Redis({ url, token });
+}
+
+/** In-memory fallback for local dev without Redis */
+const memoryStore = new Map<string, GameState>();
+
+export function hasRedisConfig(): boolean {
+  return getRedis() !== null;
+}
+
+export async function loadGame(): Promise<GameState> {
+  const redis = getRedis();
+  if (redis) {
+    const data = await redis.get<GameState>(GAME_KEY);
+    if (data) return data;
+    const initial = createInitialState();
+    await redis.set(GAME_KEY, initial);
+    return initial;
+  }
+
+  const existing = memoryStore.get(GAME_KEY);
+  if (existing) return existing;
+  const initial = createInitialState();
+  memoryStore.set(GAME_KEY, initial);
+  return initial;
+}
+
+export async function saveGame(state: GameState): Promise<void> {
+  state.updatedAt = Date.now();
+  const redis = getRedis();
+  if (redis) {
+    await redis.set(GAME_KEY, state);
+    return;
+  }
+  memoryStore.set(GAME_KEY, state);
+}

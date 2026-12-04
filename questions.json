@@ -1,0 +1,156 @@
+{
+  "rounds": [
+    {
+      "id": "mom",
+      "title": "Как вы знаете именинницу?",
+      "emoji": "💐"
+    },
+    {
+      "id": "music",
+      "title": "Угадай мелодию",
+      "emoji": "🎵"
+    }
+  ],
+  "questions": [
+    {
+      "id": "m1",
+      "round": "mom",
+      "type": "choice",
+      "text": "Какое блюдо мама готовит лучше всего?",
+      "options": ["Пирог с капустой", "Борщ", "Пельмени", "Оливье"],
+      "correct": "Пирог с капустой",
+      "points": 1000,
+      "timeLimit": 25
+    },
+    {
+      "id": "m2",
+      "round": "mom",
+      "type": "choice",
+      "text": "Кем мама мечтала стать в детстве?",
+      "options": ["Учителем", "Врачом", "Артисткой", "Лётчицей"],
+      "correct": "Артисткой",
+      "points": 1000,
+      "timeLimit": 25
+    },
+    {
+      "id": "m3",
+      "round": "mom",
+      "type": "choice",
+      "text": "Какой у мамы любимый цветок?",
+      "options": ["Роза", "Пион", "Ромашка", "Тюльпан"],
+      "correct": "Пион",
+      "points": 800,
+      "timeLimit": 20
+    },
+    {
+      "id": "m4",
+      "round": "mom",
+      "type": "truefalse",
+      "text": "В молодости мама ездила автостопом.",
+      "correct": false,
+      "points": 800,
+      "timeLimit": 20
+    },
+    {
+      "id": "m5",
+      "round": "mom",
+      "type": "truefalse",
+      "text": "Мама ни разу в жизни не летала на самолёте.",
+      "correct": true,
+      "points": 800,
+      "timeLimit": 20
+    },
+    {
+      "id": "m6",
+      "round": "mom",
+      "type": "choice",
+      "text": "Какую фразу мама повторяет чаще всего?",
+      "options": [
+        "Вот в наше время...",
+        "Одевайся теплее!",
+        "Ничего страшного, прорвёмся",
+        "Позвони, как доедешь"
+      ],
+      "correct": "Позвони, как доедешь",
+      "points": 900,
+      "timeLimit": 25
+    },
+    {
+      "id": "m7",
+      "round": "mom",
+      "type": "number",
+      "text": "В каком году мама окончила школу?",
+      "correct": 1988,
+      "tolerance": 0,
+      "maxDiff": 5,
+      "points": 1200,
+      "timeLimit": 30
+    },
+    {
+      "id": "m8",
+      "round": "mom",
+      "type": "number",
+      "text": "Сколько стран посетила мама?",
+      "correct": 7,
+      "tolerance": 0,
+      "maxDiff": 5,
+      "points": 1100,
+      "timeLimit": 25
+    },
+    {
+      "id": "s1",
+      "round": "music",
+      "type": "choice",
+      "text": "Угадай песню №1",
+      "options": ["Вариант A", "Вариант B", "Вариант C", "Вариант D"],
+      "correct": "Вариант A",
+      "points": 1000,
+      "timeLimit": 20,
+      "hint": "Эпоха: 80-е"
+    },
+    {
+      "id": "s2",
+      "round": "music",
+      "type": "choice",
+      "text": "Угадай песню №2",
+      "options": ["Вариант A", "Вариант B", "Вариант C", "Вариант D"],
+      "correct": "Вариант A",
+      "points": 1000,
+      "timeLimit": 20,
+      "hint": "Эпоха: 90-е"
+    },
+    {
+      "id": "s3",
+      "round": "music",
+      "type": "choice",
+      "text": "Угадай песню №3",
+      "options": ["Вариант A", "Вариант B", "Вариант C", "Вариант D"],
+      "correct": "Вариант A",
+      "points": 1000,
+      "timeLimit": 20,
+      "hint": "Песня из мультфильма"
+    },
+    {
+      "id": "s4",
+      "round": "music",
+      "type": "choice",
+      "text": "Угадай песню №4",
+      "options": ["Вариант A", "Вариант B", "Вариант C", "Вариант D"],
+      "correct": "Вариант A",
+      "points": 1000,
+      "timeLimit": 20,
+      "hint": "Современный хит"
+    },
+    {
+      "id": "s5",
+      "round": "music",
+      "type": "number",
+      "text": "В каком году вышла эта песня?",
+      "correct": 1995,
+      "tolerance": 0,
+      "maxDiff": 10,
+      "points": 1200,
+      "timeLimit": 25
+    }
+  ]
+}
