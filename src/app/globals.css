@@ -1,22 +1,32 @@
 @import "tailwindcss";
 
 :root {
-  --wine: #5c1a2e;
-  --rose: #c6284a;
-  --gold: #c9a227;
-  --blush: #fff0f4;
-  --cream-pink: #ffe8f0;
-  --ink: #3a1524;
-  --background: var(--blush);
+  --ink: #2a3d38;
+  --ink-soft: #4a5f58;
+  --accent: #3f6f64;
+  --accent-deep: #2f564d;
+  --gold: #b89a4e;
+  --gold-soft: #e8d9a8;
+  --mist: #f3f6f4;
+  --surface: rgba(255, 255, 255, 0.78);
+  --danger: #b85a5a;
+  --ok: #3f7a5c;
+  --background: var(--mist);
   --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-wine: var(--wine);
-  --color-rose: var(--rose);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
   --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-mist: var(--mist);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
 }
@@ -25,6 +35,8 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
 }
 
 .font-display {
@@ -33,10 +45,10 @@ body {
 
 .festive-bg {
   background:
-    radial-gradient(ellipse 120% 80% at 10% -10%, #ffd6e4 0%, transparent 55%),
-    radial-gradient(ellipse 100% 70% at 100% 0%, #ffe9b8 0%, transparent 50%),
-    radial-gradient(ellipse 80% 60% at 50% 100%, #ffc9d8 0%, transparent 55%),
-    linear-gradient(165deg, #fff7fb 0%, #ffe4ee 45%, #fff1d6 100%);
+    radial-gradient(ellipse 110% 70% at 0% 0%, #d7e7df 0%, transparent 55%),
+    radial-gradient(ellipse 90% 60% at 100% 8%, #ebe3c8 0%, transparent 50%),
+    radial-gradient(ellipse 80% 50% at 50% 100%, #dbe8e3 0%, transparent 55%),
+    linear-gradient(168deg, #f7f9f7 0%, #eef3f0 48%, #f4efe4 100%);
 }
 
 .sparkle {
@@ -52,11 +64,11 @@ body {
   0%,
   100% {
     transform: translateY(0) scale(1);
-    opacity: 0.85;
+    opacity: 0.7;
   }
   50% {
-    transform: translateY(-18px) scale(1.06);
-    opacity: 1;
+    transform: translateY(-14px) scale(1.04);
+    opacity: 0.95;
   }
 }
 
@@ -89,12 +101,6 @@ body {
   }
 }
 
-.rank-swap {
-  transition:
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.4s ease;
-}
-
 .answer-pop {
   animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
@@ -116,4 +122,20 @@ body {
 
 .safe-bottom {
   padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+.safe-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.surface-card {
+  background: var(--surface);
+  border: 1px solid rgba(42, 61, 56, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.touch-btn {
+  min-height: 3.25rem;
+  border-radius: 1rem;
+  font-weight: 700;
 }

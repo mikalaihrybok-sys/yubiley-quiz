@@ -102,29 +102,29 @@ export const TEAMS: Omit<Team, "score">[] = [
   {
     id: "scarlet",
     name: "Алые",
-    color: "#C6284A",
-    accent: "#FFD6DE",
+    color: "#B85A5A",
+    accent: "#F3E4E4",
   },
   {
     id: "azure",
     name: "Лазурные",
-    color: "#1E6BB8",
-    accent: "#D6EBFF",
+    color: "#4A7FA8",
+    accent: "#E2EEF6",
   },
   {
     id: "emerald",
     name: "Изумрудные",
-    color: "#1B7A4A",
-    accent: "#D4F5E4",
+    color: "#3F6F64",
+    accent: "#DCEAE5",
   },
   {
     id: "amber",
     name: "Янтарные",
-    color: "#C47A00",
-    accent: "#FFE8C2",
+    color: "#B89A4E",
+    accent: "#F3EBD3",
   },
 ];
 
-export const DEFAULT_TIME_LIMIT = 30;
+export const DEFAULT_TIME_LIMIT = 60;
 export const POLL_INTERVAL_MS = 1500;
 export const GAME_KEY = "yubiley:game";

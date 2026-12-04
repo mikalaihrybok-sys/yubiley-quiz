@@ -15,7 +15,7 @@ export function createInitialState(): GameState {
     phase: "lobby",
     questionIndex: -1,
     questionStartedAt: null,
-    timeLimit: 30,
+    timeLimit: 60,
     showAnswer: false,
     teams: TEAMS.map((t) => ({ ...t, score: 0 })),
     players: {},

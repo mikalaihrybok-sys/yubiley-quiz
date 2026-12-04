@@ -20,7 +20,7 @@
       "options": ["Пирог с капустой", "Борщ", "Пельмени", "Оливье"],
       "correct": "Пирог с капустой",
       "points": 1000,
-      "timeLimit": 25
+      "timeLimit": 60
     },
     {
       "id": "m2",
@@ -30,7 +30,7 @@
       "options": ["Учителем", "Врачом", "Артисткой", "Лётчицей"],
       "correct": "Артисткой",
       "points": 1000,
-      "timeLimit": 25
+      "timeLimit": 60
     },
     {
       "id": "m3",
@@ -40,7 +40,7 @@
       "options": ["Роза", "Пион", "Ромашка", "Тюльпан"],
       "correct": "Пион",
       "points": 800,
-      "timeLimit": 20
+      "timeLimit": 60
     },
     {
       "id": "m4",
@@ -49,7 +49,7 @@
       "text": "В молодости мама ездила автостопом.",
       "correct": false,
       "points": 800,
-      "timeLimit": 20
+      "timeLimit": 60
     },
     {
       "id": "m5",
@@ -58,7 +58,7 @@
       "text": "Мама ни разу в жизни не летала на самолёте.",
       "correct": true,
       "points": 800,
-      "timeLimit": 20
+      "timeLimit": 60
     },
     {
       "id": "m6",
@@ -73,7 +73,7 @@
       ],
       "correct": "Позвони, как доедешь",
       "points": 900,
-      "timeLimit": 25
+      "timeLimit": 60
     },
     {
       "id": "m7",
@@ -84,7 +84,7 @@
       "tolerance": 0,
       "maxDiff": 5,
       "points": 1200,
-      "timeLimit": 30
+      "timeLimit": 60
     },
     {
       "id": "m8",
@@ -95,7 +95,7 @@
       "tolerance": 0,
       "maxDiff": 5,
       "points": 1100,
-      "timeLimit": 25
+      "timeLimit": 60
     },
     {
       "id": "s1",
@@ -105,7 +105,7 @@
       "options": ["Вариант A", "Вариант B", "Вариант C", "Вариант D"],
       "correct": "Вариант A",
       "points": 1000,
-      "timeLimit": 20,
+      "timeLimit": 60,
       "hint": "Эпоха: 80-е"
     },
     {
@@ -116,7 +116,7 @@
       "options": ["Вариант A", "Вариант B", "Вариант C", "Вариант D"],
       "correct": "Вариант A",
       "points": 1000,
-      "timeLimit": 20,
+      "timeLimit": 60,
       "hint": "Эпоха: 90-е"
     },
     {
@@ -127,7 +127,7 @@
       "options": ["Вариант A", "Вариант B", "Вариант C", "Вариант D"],
       "correct": "Вариант A",
       "points": 1000,
-      "timeLimit": 20,
+      "timeLimit": 60,
       "hint": "Песня из мультфильма"
     },
     {
@@ -138,7 +138,7 @@
       "options": ["Вариант A", "Вариант B", "Вариант C", "Вариант D"],
       "correct": "Вариант A",
       "points": 1000,
-      "timeLimit": 20,
+      "timeLimit": 60,
       "hint": "Современный хит"
     },
     {
@@ -150,7 +150,7 @@
       "tolerance": 0,
       "maxDiff": 10,
       "points": 1200,
-      "timeLimit": 25
+      "timeLimit": 60
     }
   ]
 }

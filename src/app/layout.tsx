@@ -14,15 +14,15 @@ const marck = Marck_Script({
 });
 
 export const metadata: Metadata = {
-  title: "Семейная викторина — Юбилей",
-  description: "Праздничная командная викторина для юбилея",
+  title: "Юбилей Сашеньки — Семейная викторина",
+  description: "Праздничная командная викторина на юбилей Сашеньки",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#C6284A",
+  themeColor: "#3F6F64",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
