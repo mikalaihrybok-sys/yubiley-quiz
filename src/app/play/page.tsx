@@ -46,10 +46,10 @@ export default function PlayPage() {
   }, []);
 
   const { state, error, loading, isStale, refresh } = useGamePoll(player?.id, {
-    intervalMs: 1800,
-    hiddenIntervalMs: 12_000,
+    intervalMs: 3000,
+    hiddenIntervalMs: 20_000,
     pauseWhenHidden: true,
-    maxBackoffMs: 20_000,
+    maxBackoffMs: 30_000,
   });
   const remaining = useCountdown(
     state?.questionStartedAt,

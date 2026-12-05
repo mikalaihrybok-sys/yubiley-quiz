@@ -134,7 +134,8 @@ export function toPublicState(
     timeLimit: state.timeLimit,
     showAnswer: reveal,
     teams: [...state.teams].sort((a, b) => b.score - a.score),
-    players: Object.values(state.players),
+    // Полный список игроков не шлём — экономия трафика на слабом интернете
+    players: [],
     playerCount: Object.keys(state.players).length,
     question,
     answersCount: countAnswersForQuestion(state, state.questionIndex),

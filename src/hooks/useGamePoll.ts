@@ -9,10 +9,7 @@ interface UseGamePollOptions {
   hiddenIntervalMs?: number;
   pauseWhenHidden?: boolean;
   maxBackoffMs?: number;
-}
-
-interface StateMeta {
-  updatedAt: number;
+  requestTimeoutMs?: number;
 }
 
 export function useGamePoll(
@@ -24,87 +21,65 @@ export function useGamePoll(
   const [loading, setLoading] = useState(true);
   const [isStale, setIsStale] = useState(false);
   const playerIdRef = useRef(playerId);
-  const updatedAtRef = useRef<number | null>(null);
   const etagRef = useRef<string | null>(null);
-  const loadedRef = useRef(false);
   const failCountRef = useRef(0);
+  const hasStateRef = useRef(false);
 
   const {
     intervalMs = POLL_INTERVAL_MS,
-    hiddenIntervalMs = 10_000,
+    hiddenIntervalMs = 20_000,
     pauseWhenHidden = true,
-    maxBackoffMs = 20_000,
+    maxBackoffMs = 30_000,
+    requestTimeoutMs = 8_000,
   } = options;
 
   useEffect(() => {
     playerIdRef.current = playerId;
   }, [playerId]);
 
-  const fetchMeta = useCallback(async (): Promise<StateMeta | null> => {
-    const res = await fetch("/api/state/meta", {
-      cache: "no-store",
-      headers: etagRef.current
-        ? { "If-None-Match": etagRef.current }
-        : undefined,
-    });
-
-    if (res.status === 304) {
-      return null;
-    }
-    if (!res.ok) throw new Error("Не удалось проверить изменения");
-
-    const etag = res.headers.get("ETag");
-    if (etag) etagRef.current = etag;
-
-    return (await res.json()) as StateMeta;
-  }, []);
-
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (force = false) => {
     const qs = playerIdRef.current
       ? `?playerId=${encodeURIComponent(playerIdRef.current)}`
       : "";
 
-    const res = await fetch(`/api/state${qs}`, { cache: "no-store" });
-    if (!res.ok) throw new Error("Не удалось загрузить состояние");
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), requestTimeoutMs);
 
-    const data = (await res.json()) as PublicGameState;
-    updatedAtRef.current = data.updatedAt;
-    setState(data);
-    setError(null);
-    setIsStale(false);
-    failCountRef.current = 0;
-    loadedRef.current = true;
-    setLoading(false);
-    return data;
-  }, []);
+    try {
+      const res = await fetch(`/api/state${qs}`, {
+        cache: "no-store",
+        signal: controller.signal,
+        headers:
+          !force && etagRef.current
+            ? { "If-None-Match": etagRef.current }
+            : undefined,
+      });
 
-  const refreshIfChanged = useCallback(async () => {
-    if (!loadedRef.current) {
-      await refresh();
-      return true;
-    }
+      if (res.status === 304) {
+        failCountRef.current = 0;
+        setError(null);
+        setIsStale(false);
+        setLoading(false);
+        return null;
+      }
 
-    const meta = await fetchMeta();
-    if (!meta) {
+      if (!res.ok) throw new Error("Не удалось загрузить состояние");
+
+      const etag = res.headers.get("ETag");
+      if (etag) etagRef.current = etag;
+
+      const data = (await res.json()) as PublicGameState;
+      hasStateRef.current = true;
+      failCountRef.current = 0;
+      setState(data);
       setError(null);
       setIsStale(false);
-      failCountRef.current = 0;
-      return false;
+      setLoading(false);
+      return data;
+    } finally {
+      clearTimeout(timeout);
     }
-
-    const changed =
-      updatedAtRef.current === null || meta.updatedAt > updatedAtRef.current;
-
-    if (changed) {
-      await refresh();
-      return true;
-    }
-
-    setError(null);
-    setIsStale(false);
-    failCountRef.current = 0;
-    return false;
-  }, [fetchMeta, refresh]);
+  }, [requestTimeoutMs]);
 
   useEffect(() => {
     let cancelled = false;
@@ -115,7 +90,7 @@ export function useGamePoll(
     };
 
     const calcBackoff = () => {
-      const retry = Math.min(failCountRef.current, 6);
+      const retry = Math.min(failCountRef.current, 5);
       return Math.min(intervalMs * 2 ** retry, maxBackoffMs);
     };
 
@@ -124,24 +99,26 @@ export function useGamePoll(
 
       const hidden =
         typeof document !== "undefined" ? document.hidden : false;
-      const baseDelay = hidden ? hiddenIntervalMs : intervalMs;
 
       if (pauseWhenHidden && hidden) {
-        schedule(baseDelay);
+        schedule(hiddenIntervalMs);
         return;
       }
 
       try {
-        await refreshIfChanged();
-        if (!cancelled) schedule(baseDelay);
-      } catch (e) {
+        await refresh(false);
+        if (!cancelled) schedule(intervalMs);
+      } catch {
         failCountRef.current += 1;
-        setError(e instanceof Error ? e.message : "Ошибка сети");
+        // На слабом интернете не сбрасываем старый экран — только помечаем «залипло»
         setIsStale(true);
         setLoading(false);
-        if (!cancelled) {
-          schedule(calcBackoff());
+        if (!hasStateRef.current) {
+          setError("Слабый интернет, пробуем ещё…");
+        } else if (failCountRef.current >= 3) {
+          setError("Слабый интернет, показываем последнее состояние");
         }
+        if (!cancelled) schedule(calcBackoff());
       }
     };
 
@@ -156,8 +133,16 @@ export function useGamePoll(
     intervalMs,
     maxBackoffMs,
     pauseWhenHidden,
-    refreshIfChanged,
+    refresh,
   ]);
 
-  return { state, error, loading, isStale, refresh };
+  const forceRefresh = useCallback(async () => {
+    try {
+      await refresh(true);
+    } catch {
+      setIsStale(true);
+    }
+  }, [refresh]);
+
+  return { state, error, loading, isStale, refresh: forceRefresh };
 }

@@ -142,5 +142,6 @@ export const TEAMS: Omit<Team, "score">[] = [
 ];
 
 export const DEFAULT_TIME_LIMIT = 60;
-export const POLL_INTERVAL_MS = 1500;
+/** Реже опрашиваем — лучше для слабого мобильного интернета */
+export const POLL_INTERVAL_MS = 3000;
 export const GAME_KEY = "yubiley:game";

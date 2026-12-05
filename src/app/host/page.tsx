@@ -14,10 +14,10 @@ export default function HostPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
   const { state, error, refresh } = useGamePoll(undefined, {
-    intervalMs: 1200,
-    hiddenIntervalMs: 8000,
+    intervalMs: 2500,
+    hiddenIntervalMs: 15_000,
     pauseWhenHidden: true,
-    maxBackoffMs: 12_000,
+    maxBackoffMs: 20_000,
   });
 
   useEffect(() => {
