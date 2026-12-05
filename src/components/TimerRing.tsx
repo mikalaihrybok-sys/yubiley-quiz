@@ -7,8 +7,8 @@ interface TimerRingProps {
 }
 
 export function TimerRing({ remaining, total, large = false }: TimerRingProps) {
-  const size = large ? 116 : 62;
-  const stroke = large ? 8 : 5;
+  const size = large ? 160 : 62;
+  const stroke = large ? 10 : 5;
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const progress = total > 0 ? remaining / total : 0;
@@ -45,7 +45,7 @@ export function TimerRing({ remaining, total, large = false }: TimerRingProps) {
       </svg>
       <span
         className={`absolute tabular-nums font-black tracking-tight ${
-          large ? "text-3xl" : "text-lg"
+          large ? "text-5xl" : "text-lg"
         } ${urgent ? "text-danger" : "text-ink"}`}
       >
         {remaining}

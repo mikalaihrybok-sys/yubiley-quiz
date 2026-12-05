@@ -48,6 +48,11 @@ body {
   font-family: var(--font-display), Georgia, serif;
 }
 
+/* ТВ-экран /screen: крупная типографика под 1080p–4K с дивана */
+.screen-tv {
+  font-size: clamp(18px, 1.35vw, 28px);
+}
+
 /* Soft iOS-like mesh wallpaper */
 .festive-bg {
   background:

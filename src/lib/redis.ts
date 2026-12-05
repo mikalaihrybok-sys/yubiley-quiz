@@ -1,6 +1,6 @@
 import { Redis } from "@upstash/redis";
 import type { GameState } from "./types";
-import { GAME_KEY } from "./types";
+import { GAME_KEY, TEAMS } from "./types";
 import { createInitialState } from "./game";
 
 function getRedis(): Redis | null {
@@ -25,9 +25,20 @@ export function hasRedisConfig(): boolean {
 }
 
 function normalizeGame(data: GameState): GameState {
+  const scoreById = new Map(
+    (data.teams ?? []).map((t) => [t.id, t.score] as const),
+  );
+
+  // Имена/цвета всегда из кода — в Redis могли остаться старые «Алые» и т.п.
+  const teams = TEAMS.map((t) => ({
+    ...t,
+    score: scoreById.get(t.id) ?? 0,
+  }));
+
   return {
     ...createInitialState(),
     ...data,
+    teams,
     roundIntroIndex: data.roundIntroIndex ?? null,
   };
 }
