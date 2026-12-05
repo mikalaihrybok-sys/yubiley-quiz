@@ -23,6 +23,7 @@ export default function PlayPage() {
   const [submitting, setSubmitting] = useState(false);
   const [localResult, setLocalResult] = useState<AnswerRecord | null>(null);
   const [numberInput, setNumberInput] = useState("");
+  const [textInput, setTextInput] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -51,11 +52,12 @@ export default function PlayPage() {
     pauseWhenHidden: true,
     maxBackoffMs: 30_000,
   });
+  const hasTimer = (state?.timeLimit ?? 0) > 0;
   const remaining = useCountdown(
     state?.questionStartedAt,
     state?.timeLimit ?? 60,
     state?.serverTime,
-    state?.phase === "question" && !state?.showAnswer,
+    state?.phase === "question" && !state?.showAnswer && hasTimer,
   );
 
   const myAnswer = localResult ?? state?.myAnswer ?? null;
@@ -63,7 +65,7 @@ export default function PlayPage() {
     !!myAnswer ||
     state?.phase !== "question" ||
     !!state?.showAnswer ||
-    remaining <= 0;
+    (hasTimer && remaining <= 0);
 
   const myTeam = useMemo(
     () => state?.teams.find((t) => t.id === player?.teamId),
@@ -74,8 +76,24 @@ export default function PlayPage() {
     queueMicrotask(() => {
       setLocalResult(null);
       setNumberInput("");
+      setTextInput("");
     });
   }, [state?.questionIndex]);
+
+  // Если ведущий сменил команду — подтягиваем с сервера
+  useEffect(() => {
+    if (!state?.me || !player) return;
+    if (
+      state.me.id === player.id &&
+      (state.me.teamId !== player.teamId || state.me.name !== player.name)
+    ) {
+      const next = state.me;
+      queueMicrotask(() => {
+        setPlayer(next);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      });
+    }
+  }, [state?.me, player]);
 
   async function handleJoin(e: React.FormEvent) {
     e.preventDefault();
@@ -268,7 +286,7 @@ export default function PlayPage() {
                 </p>
                 <p className="text-xs text-[#3D2E34]/55">до {q.points} баллов</p>
               </div>
-              {state.phase === "question" && !state.showAnswer && (
+              {state.phase === "question" && !state.showAnswer && hasTimer && (
                 <TimerRing remaining={remaining} total={state.timeLimit} />
               )}
             </div>
@@ -276,6 +294,19 @@ export default function PlayPage() {
             <h2 className="mb-4 text-[1.2rem] font-bold leading-snug text-[#3D2E34] sm:text-xl">
               {q.text}
             </h2>
+
+            {(q.hint || q.note) && (
+              <div className="mb-4 space-y-1.5">
+                {q.hint && (
+                  <p className="rounded-xl bg-[#C4A574]/15 px-3 py-2 text-sm font-medium text-[#8A7348]">
+                    Подсказка: {q.hint}
+                  </p>
+                )}
+                {q.note && (
+                  <p className="text-sm text-[#3D2E34]/60">{q.note}</p>
+                )}
+              </div>
+            )}
 
             {q.image && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -328,6 +359,8 @@ export default function PlayPage() {
                 locked={locked || submitting}
                 numberInput={numberInput}
                 setNumberInput={setNumberInput}
+                textInput={textInput}
+                setTextInput={setTextInput}
                 onSubmit={submitAnswer}
               />
             )}
@@ -366,6 +399,8 @@ function AnswerControls({
   locked,
   numberInput,
   setNumberInput,
+  textInput,
+  setTextInput,
   onSubmit,
 }: {
   type: string;
@@ -373,6 +408,8 @@ function AnswerControls({
   locked: boolean;
   numberInput: string;
   setNumberInput: (v: string) => void;
+  textInput: string;
+  setTextInput: (v: string) => void;
   onSubmit: (a: string | number | boolean) => void;
 }) {
   if (type === "truefalse") {
@@ -410,6 +447,38 @@ function AnswerControls({
         <button
           type="submit"
           disabled={locked || !numberInput.trim()}
+          className="btn-press btn-primary touch-btn disabled:opacity-40"
+        >
+          Ответить
+        </button>
+      </form>
+    );
+  }
+
+  if (type === "text") {
+    return (
+      <form
+        className="flex flex-col gap-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (textInput.trim() === "") return;
+          onSubmit(textInput.trim());
+        }}
+      >
+        <input
+          type="text"
+          inputMode="text"
+          autoCapitalize="sentences"
+          autoComplete="off"
+          value={textInput}
+          onChange={(e) => setTextInput(e.target.value)}
+          disabled={locked}
+          placeholder="Название песни…"
+          className="rounded-[18px] border border-white/60 bg-white/55 px-4 py-4 text-center text-xl font-bold outline-none ring-[#C4A574]/40 backdrop-blur focus:ring-2 disabled:opacity-50"
+        />
+        <button
+          type="submit"
+          disabled={locked || !textInput.trim()}
           className="btn-press btn-primary touch-btn disabled:opacity-40"
         >
           Ответить

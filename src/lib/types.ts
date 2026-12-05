@@ -1,4 +1,4 @@
-export type QuestionType = "choice" | "truefalse" | "number";
+export type QuestionType = "choice" | "truefalse" | "number" | "text";
 
 export type GamePhase = "lobby" | "round" | "question" | "reveal" | "finished";
 
@@ -16,13 +16,22 @@ export interface Question {
   options?: string[];
   correct: string | number | boolean;
   points: number;
-  timeLimit?: number;
+  /** null / 0 / noTimer — без таймера */
+  timeLimit?: number | null;
+  noTimer?: boolean;
+  /** Допустимые варианты для type=text (без учёта регистра) */
+  accept?: string[];
+  hint?: string;
+  note?: string;
+  /** Подсказка ведущему (Spotify и т.п.) */
+  host?: string;
   roundIndex?: number;
   roundTotal?: number;
   roundId?: string;
   roundName?: string;
   /** Допустимое отклонение для числовых ответов */
   tolerance?: number;
+  maxDiff?: number;
   image?: string;
 }
 
@@ -72,7 +81,12 @@ export interface PublicQuestion {
   text: string;
   options?: string[];
   points: number;
+  /** 0 = без таймера */
   timeLimit: number;
+  noTimer?: boolean;
+  hint?: string;
+  note?: string;
+  hostNote?: string;
   image?: string;
   index: number;
   total: number;
@@ -101,6 +115,8 @@ export interface PublicGameState {
   canFinish: boolean;
   /** Ответы текущего игрока по вопросам (для /play) */
   myAnswer?: AnswerRecord | null;
+  /** Актуальные данные игрока с сервера (команда может быть изменена ведущим) */
+  me?: Player | null;
   serverTime: number;
   updatedAt: number;
 }
@@ -112,6 +128,7 @@ export type HostAction =
   | { action: "reveal" }
   | { action: "reset" }
   | { action: "adjustScore"; teamId: string; delta: number }
+  | { action: "setPlayerTeam"; playerId: string; teamId: string }
   | { action: "setPhase"; phase: GamePhase };
 
 export const TEAMS: Omit<Team, "score">[] = [

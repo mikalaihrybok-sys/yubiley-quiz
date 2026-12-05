@@ -99,7 +99,25 @@ export function getQuestion(index: number): Question | null {
 }
 
 export function getTimeLimit(question: Question): number {
+  if (
+    question.noTimer ||
+    question.timeLimit === null ||
+    question.timeLimit === 0
+  ) {
+    return 0;
+  }
   return question.timeLimit ?? DEFAULT_TIME_LIMIT;
+}
+
+/** Нормализация свободного текста: регистр, ё→е, пунктуация, пробелы */
+export function normalizeTextAnswer(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/ё/g, "е")
+    .replace(/[«»"'`„“”.,!?…:—–\-_/\\()[\]]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 export function normalizeAnswer(
@@ -114,6 +132,9 @@ export function normalizeAnswer(
   if (type === "number") {
     const n = typeof value === "number" ? value : Number(String(value).replace(",", ".").trim());
     return Number.isFinite(n) ? n : NaN;
+  }
+  if (type === "text") {
+    return normalizeTextAnswer(String(value));
   }
   return String(value).trim();
 }
@@ -135,18 +156,33 @@ export function isAnswerCorrect(
     return answer === correct;
   }
 
+  if (question.type === "text") {
+    const normalized = String(answer);
+    const variants = [
+      String(question.correct),
+      ...(question.accept ?? []),
+    ].map(normalizeTextAnswer);
+    if (variants.includes(normalized)) return true;
+    // «Белыерозы» ≈ «Белые розы»
+    const compact = (s: string) => s.replace(/\s+/g, "");
+    const compactAnswer = compact(normalized);
+    return variants.some((v) => compact(v) === compactAnswer);
+  }
+
   return String(answer).toLowerCase() === String(correct).toLowerCase();
 }
 
 /**
  * Чем быстрее верный ответ — тем больше баллов.
  * Минимум ~40% от базовых очков при ответе в самый конец таймера.
+ * Без таймера — полные очки.
  */
 export function calculatePoints(
   basePoints: number,
   timeMs: number,
   timeLimitSec: number,
 ): number {
+  if (timeLimitSec <= 0) return basePoints;
   const limitMs = Math.max(timeLimitSec, 1) * 1000;
   const ratio = Math.min(Math.max(timeMs / limitMs, 0), 1);
   const factor = 1 - ratio * 0.6;

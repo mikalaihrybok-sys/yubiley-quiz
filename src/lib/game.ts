@@ -52,13 +52,18 @@ export function toPublicQuestion(
   const q = getQuestion(index);
   if (!q) return null;
 
+  const timeLimit = getTimeLimit(q);
   const pub: PublicQuestion = {
     id: q.id,
     type: q.type,
     text: q.text,
     options: q.options,
     points: q.points,
-    timeLimit: getTimeLimit(q),
+    timeLimit,
+    noTimer: timeLimit === 0 || !!q.noTimer,
+    hint: q.hint,
+    note: q.note,
+    hostNote: q.host,
     image: q.image,
     index,
     total: questions.length,
@@ -125,6 +130,7 @@ export function toPublicState(
     myAnswer = state.answers[key] ?? null;
   }
 
+  const me = playerId ? state.players[playerId] ?? null : undefined;
   const controls = getControls(state);
 
   return {
@@ -134,8 +140,10 @@ export function toPublicState(
     timeLimit: state.timeLimit,
     showAnswer: reveal,
     teams: [...state.teams].sort((a, b) => b.score - a.score),
-    // Полный список игроков не шлём — экономия трафика на слабом интернете
-    players: [],
+    // Список нужен ведущему для смены команд; для семейной викторины он небольшой
+    players: Object.values(state.players).sort((a, b) =>
+      a.name.localeCompare(b.name, "ru"),
+    ),
     playerCount: Object.keys(state.players).length,
     question,
     answersCount: countAnswersForQuestion(state, state.questionIndex),
@@ -145,6 +153,7 @@ export function toPublicState(
     canStartRound: controls.canStartRound,
     canFinish: controls.canFinish,
     myAnswer,
+    me,
     serverTime: Date.now(),
     updatedAt: state.updatedAt,
   };
@@ -301,6 +310,28 @@ export function adjustTeamScore(
     teams: state.teams.map((t) =>
       t.id === teamId ? { ...t, score: Math.max(0, t.score + delta) } : t,
     ),
+  };
+}
+
+export function setPlayerTeam(
+  state: GameState,
+  playerId: string,
+  teamId: string,
+): GameState {
+  const player = state.players[playerId];
+  if (!player) return state;
+  if (!state.teams.some((t) => t.id === teamId)) return state;
+  if (player.teamId === teamId) return state;
+
+  return {
+    ...state,
+    players: {
+      ...state.players,
+      [playerId]: {
+        ...player,
+        teamId,
+      },
+    },
   };
 }
 

@@ -39,11 +39,12 @@ export default function ScreenPage() {
     };
   }, []);
 
+  const hasTimer = (state?.timeLimit ?? 0) > 0;
   const remaining = useCountdown(
     state?.questionStartedAt,
     state?.timeLimit ?? 60,
     state?.serverTime,
-    state?.phase === "question" && !state?.showAnswer,
+    state?.phase === "question" && !state?.showAnswer && hasTimer,
   );
 
   const leader = useMemo(() => state?.teams[0], [state?.teams]);
@@ -120,7 +121,7 @@ export default function ScreenPage() {
                       Вопрос {q.index + 1} из {q.total}
                     </p>
                   </div>
-                  {state.phase === "question" && !state.showAnswer && (
+                  {state.phase === "question" && !state.showAnswer && hasTimer && (
                     <TimerRing
                       remaining={remaining}
                       total={state.timeLimit}
@@ -132,6 +133,21 @@ export default function ScreenPage() {
                 <h2 className="mb-6 text-3xl font-black leading-tight text-[#3D2E34] md:text-5xl">
                   {q.text}
                 </h2>
+
+                {(q.hint || q.note) && (
+                  <div className="mb-6 space-y-2">
+                    {q.hint && (
+                      <p className="inline-block rounded-2xl bg-[#C4A574]/18 px-4 py-2 text-base font-semibold text-[#8A7348] md:text-lg">
+                        Подсказка: {q.hint}
+                      </p>
+                    )}
+                    {q.note && (
+                      <p className="text-base text-[#3D2E34]/60 md:text-lg">
+                        {q.note}
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 {q.image && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -165,6 +181,15 @@ export default function ScreenPage() {
                     </div>
                   </div>
                 )}
+
+                {(q.type === "text" || q.type === "number") &&
+                  !state.showAnswer && (
+                    <div className="mt-auto rounded-3xl border border-[#3D2E34]/10 bg-white/70 px-6 py-8 text-center">
+                      <p className="text-xl font-semibold text-[#3D2E34] md:text-2xl">
+                        Ответ вводите на телефоне
+                      </p>
+                    </div>
+                  )}
 
                 {state.showAnswer && (
                   <div className="answer-pop mt-auto rounded-3xl border-2 border-[#C4A574] bg-[#F7F1E8] px-6 py-8 text-center">

@@ -25,7 +25,7 @@
       ],
       "correct": "Блинчики с грибами",
       "points": 1000,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m2",
@@ -40,7 +40,7 @@
       ],
       "correct": "Селёдка под шубой",
       "points": 1000,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m3",
@@ -55,7 +55,7 @@
       ],
       "correct": "Зелёный",
       "points": 800,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m4",
@@ -70,7 +70,7 @@
       ],
       "correct": "Лаванда",
       "points": 800,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m5",
@@ -85,7 +85,7 @@
       ],
       "correct": "Дневник памяти",
       "points": 900,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m6",
@@ -100,7 +100,7 @@
       ],
       "correct": "Гари Мур",
       "points": 1000,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m7",
@@ -115,7 +115,7 @@
       ],
       "correct": "Вьетнам",
       "points": 900,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m8",
@@ -130,7 +130,7 @@
       ],
       "correct": "Италия",
       "points": 900,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m9",
@@ -145,7 +145,7 @@
       ],
       "correct": "Как вы мне все надоели!!",
       "points": 1000,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m10",
@@ -160,7 +160,7 @@
       ],
       "correct": "Слушает музыку и танцует",
       "points": 800,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m11",
@@ -175,7 +175,7 @@
       ],
       "correct": "Парикмахером",
       "points": 1000,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m12",
@@ -190,7 +190,7 @@
       ],
       "correct": "Учителем пения",
       "points": 1000,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m13",
@@ -205,7 +205,7 @@
       ],
       "correct": "Проколола все бутылки с молоком",
       "points": 1200,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m14",
@@ -220,7 +220,7 @@
       ],
       "correct": "Вброд через реку, а не по мосту",
       "points": 1200,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m15",
@@ -235,7 +235,7 @@
       ],
       "correct": "И снова седая ночь",
       "points": 1000,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m16",
@@ -244,7 +244,7 @@
       "text": "Именинница когда-то красила волосы в чёрный цвет.",
       "correct": true,
       "points": 800,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m17",
@@ -253,7 +253,7 @@
       "text": "Именинница боится змей, лягушек и крыс.",
       "correct": true,
       "points": 800,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m18",
@@ -262,7 +262,7 @@
       "text": "Имениннице до сих пор снится, что она сдаёт гармонию, и она просыпается в холодном поту.",
       "correct": true,
       "points": 800,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m19",
@@ -271,7 +271,7 @@
       "text": "У именинницы есть татуировка.",
       "correct": false,
       "points": 800,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m20",
@@ -286,7 +286,7 @@
       ],
       "correct": "Брэд Питт",
       "points": 900,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m21",
@@ -295,7 +295,7 @@
       "text": "Саша — пунктуальный человек.",
       "correct": true,
       "points": 800,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m22",
@@ -310,7 +310,7 @@
       ],
       "correct": "Дизайн мебели и декора",
       "points": 1000,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m23",
@@ -325,7 +325,7 @@
       ],
       "correct": "Кофе",
       "points": 800,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m24",
@@ -340,7 +340,7 @@
       ],
       "correct": "Гигиеническая помада",
       "points": 900,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "m25",
@@ -355,82 +355,183 @@
       ],
       "correct": "Гладить",
       "points": 900,
-      "timeLimit": 60
+      "timeLimit": 40
     },
     {
       "id": "s1",
       "round": "music",
-      "type": "choice",
-      "text": "Угадай песню №1",
-      "options": [
-        "Вариант A",
-        "Вариант B",
-        "Вариант C",
-        "Вариант D"
+      "type": "text",
+      "text": "Угадай мелодию по первой секунде! Введи название песни",
+      "correct": "Белые розы",
+      "accept": [
+        "белые розы",
+        "белыерозы",
+        "belye rozy",
+        "white roses"
       ],
-      "correct": "Вариант A",
-      "points": 1000,
-      "timeLimit": 60,
-      "hint": "Эпоха: 80-е"
+      "points": 1500,
+      "timeLimit": 90,
+      "hint": "Эпоха: 80-е",
+      "host": "Включить в Spotify на 1 сек. С начала песни."
     },
     {
       "id": "s2",
       "round": "music",
-      "type": "choice",
-      "text": "Угадай песню №2",
-      "options": [
-        "Вариант A",
-        "Вариант B",
-        "Вариант C",
-        "Вариант D"
+      "type": "text",
+      "text": "Угадай мелодию по первой секунде! Введи название песни",
+      "correct": "Крошка моя",
+      "accept": [
+        "крошка моя",
+        "крошкамоя",
+        "крошка",
+        "kroshka moya"
       ],
-      "correct": "Вариант A",
-      "points": 1000,
-      "timeLimit": 60,
-      "hint": "Эпоха: 90-е"
+      "points": 1500,
+      "timeLimit": 90,
+      "hint": "Эпоха: 90-е",
+      "host": "Включить в Spotify на 1 сек. С начала песни."
     },
     {
       "id": "s3",
       "round": "music",
       "type": "choice",
-      "text": "Угадай песню №3",
+      "text": "Угадай песню за секунду!",
       "options": [
-        "Вариант A",
-        "Вариант B",
-        "Вариант C",
-        "Вариант D"
+        "Columbia Pictures",
+        "Бум-сеньорита",
+        "Дикие танцы",
+        "Кислород"
       ],
-      "correct": "Вариант A",
+      "correct": "Columbia Pictures",
       "points": 1000,
-      "timeLimit": 60,
-      "hint": "Песня из мультфильма"
+      "timeLimit": null,
+      "hint": "Группа Банд'Эрос",
+      "host": "Включить в Spotify: «Columbia Pictures» — Банд'Эрос. С начала песни. Включаем 2 раза по 1 сек, без таймера.",
+      "noTimer": true,
+      "note": "Песня прозвучит 2 раза. Таймера нет."
     },
     {
       "id": "s4",
       "round": "music",
-      "type": "choice",
-      "text": "Угадай песню №4",
-      "options": [
-        "Вариант A",
-        "Вариант B",
-        "Вариант C",
-        "Вариант D"
+      "type": "text",
+      "text": "Угадай мелодию по 5 секундам! Введи название",
+      "correct": "Still Got the Blues",
+      "accept": [
+        "still got the blues",
+        "still got the blue",
+        "stil got the blues",
+        "still got blues",
+        "stil got blues",
+        "стилл гот зе блюз",
+        "стил гот зе блюз",
+        "стилл гот зе блюз",
+        "стил гот зе блюз",
+        "стилл гот зе блюс",
+        "стил гот зе блюс",
+        "still got the bluz",
+        "still got the блюз"
       ],
-      "correct": "Вариант A",
-      "points": 1000,
-      "timeLimit": 60,
-      "hint": "Современный хит"
+      "points": 1500,
+      "timeLimit": 90,
+      "hint": "Любимый исполнитель именинницы",
+      "host": "Включить в Spotify на 5 сек. С начала песни."
     },
     {
       "id": "s5",
       "round": "music",
+      "type": "choice",
+      "text": "Мелодия задом наперёд! Какая это песня?",
+      "correct": "Пусть бегут неуклюже",
+      "points": 1500,
+      "timeLimit": null,
+      "hint": "Песня из мультфильма",
+      "host": "Включить свой реверс-трек. Включаем 2 раза по 10 сек, без таймера.",
+      "options": [
+        "Пусть бегут неуклюже",
+        "Антошка",
+        "Голубой вагон",
+        "Облака — белогривые лошадки"
+      ],
+      "noTimer": true,
+      "note": "Песня прозвучит 2 раза. Таймера нет."
+    },
+    {
+      "id": "s6",
+      "round": "music",
+      "type": "choice",
+      "text": "Только музыка, без слов (минус)! Какая это песня?",
+      "correct": "Миллион алых роз",
+      "points": 1500,
+      "timeLimit": null,
+      "host": "Включить в Spotify минус/инструментал. Включаем 2 раза по 10 сек, без таймера.",
+      "options": [
+        "Миллион алых роз",
+        "Мадам Брошкина",
+        "Беловежская пуща",
+        "Паромщик"
+      ],
+      "noTimer": true,
+      "note": "Песня прозвучит 2 раза. Таймера нет."
+    },
+    {
+      "id": "s7",
+      "round": "music",
+      "type": "choice",
+      "text": "Кто исполняет эту песню? (3 секунды)",
+      "options": [
+        "Алла Пугачёва",
+        "Валерий Леонтьев",
+        "Софи Ротару",
+        "Лев Лещенко"
+      ],
+      "correct": "Алла Пугачёва",
+      "points": 1000,
+      "timeLimit": 60,
+      "host": "Включить в Spotify на 3 сек. С начала песни."
+    },
+    {
+      "id": "s8",
+      "round": "music",
+      "type": "text",
+      "text": "Песня молодости именинницы: угадай по мелодии и введи название",
+      "correct": "И снова седая ночь",
+      "accept": [
+        "и снова седая ночь",
+        "снова седая ночь",
+        "седая ночь",
+        "и снова седая ноч",
+        "седая ноч",
+        "i snova sedaya noch",
+        "sedaya noch"
+      ],
+      "points": 2000,
+      "timeLimit": 90,
+      "hint": "Любимая песня молодости именинницы",
+      "host": "Включить в Spotify на 5 сек. С начала песни."
+    },
+    {
+      "id": "s9",
+      "round": "music",
+      "type": "text",
+      "text": "Современный хит по первой секунде! Введи название",
+      "correct": "Название хита",
+      "accept": ["название хита"],
+      "points": 1500,
+      "timeLimit": 90,
+      "hint": "Современный хит",
+      "host": "Включить в Spotify на 1 сек. С начала песни."
+    },
+    {
+      "id": "s10",
+      "round": "music",
       "type": "number",
       "text": "В каком году вышла эта песня?",
-      "correct": 1995,
+      "correct": 1988,
       "tolerance": 0,
       "maxDiff": 10,
       "points": 1200,
-      "timeLimit": 60
+      "timeLimit": 60,
+      "host": "Включить в Spotify на 10 сек."
     }
   ]
 }

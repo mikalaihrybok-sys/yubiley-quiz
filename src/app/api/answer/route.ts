@@ -54,7 +54,8 @@ export async function POST(req: NextRequest) {
     const now = Date.now();
     const timeLimit = getTimeLimit(question);
     const timeMs = Math.max(0, now - state.questionStartedAt);
-    const expired = timeMs > timeLimit * 1000 + 1500;
+    const expired =
+      timeLimit > 0 && timeMs > timeLimit * 1000 + 1500;
 
     if (expired) {
       return NextResponse.json({ error: "Время вышло" }, { status: 400 });

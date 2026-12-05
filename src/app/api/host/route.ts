@@ -5,6 +5,7 @@ import {
   goToNextRound,
   revealAnswer,
   setPhase,
+  setPlayerTeam,
   startNextQuestion,
   startRound,
   toPublicState,
@@ -54,6 +55,21 @@ export async function POST(req: NextRequest) {
           return NextResponse.json({ error: "Некорректные баллы" }, { status: 400 });
         }
         state = adjustTeamScore(state, teamId, delta);
+        break;
+      }
+      case "setPlayerTeam": {
+        const playerId = String(body.playerId ?? "");
+        const teamId = String(body.teamId ?? "");
+        if (!playerId || !teamId) {
+          return NextResponse.json({ error: "Некорректная команда" }, { status: 400 });
+        }
+        if (!state.players[playerId]) {
+          return NextResponse.json({ error: "Игрок не найден" }, { status: 404 });
+        }
+        if (!state.teams.some((t) => t.id === teamId)) {
+          return NextResponse.json({ error: "Команда не найдена" }, { status: 400 });
+        }
+        state = setPlayerTeam(state, playerId, teamId);
         break;
       }
       case "setPhase": {
