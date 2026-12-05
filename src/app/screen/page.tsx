@@ -13,7 +13,7 @@ import { formatCorrect } from "@/lib/format";
 
 export default function ScreenPage() {
   const { state, error, loading } = useGamePoll(undefined, {
-    intervalMs: 2500,
+    intervalMs: 1000,
     hiddenIntervalMs: 15_000,
     pauseWhenHidden: true,
     maxBackoffMs: 20_000,
@@ -229,7 +229,7 @@ export default function ScreenPage() {
             </h3>
             {state && <Scoreboard teams={state.teams} animate />}
             <p className="mt-auto pt-6 text-center text-xs text-[#3D2E34]/45">
-              Обновление раз в ~2–3 секунды
+              Обновление раз в ~1 секунду
             </p>
           </aside>
         </div>

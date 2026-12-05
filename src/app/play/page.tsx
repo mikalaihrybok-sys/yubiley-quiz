@@ -47,7 +47,7 @@ export default function PlayPage() {
   }, []);
 
   const { state, error, loading, isStale, refresh } = useGamePoll(player?.id, {
-    intervalMs: 3000,
+    intervalMs: 1000,
     hiddenIntervalMs: 20_000,
     pauseWhenHidden: true,
     maxBackoffMs: 30_000,

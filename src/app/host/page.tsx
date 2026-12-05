@@ -14,7 +14,7 @@ export default function HostPage() {
   const [message, setMessage] = useState<string | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
   const { state, error, refresh } = useGamePoll(undefined, {
-    intervalMs: 2500,
+    intervalMs: 1000,
     hiddenIntervalMs: 15_000,
     pauseWhenHidden: true,
     maxBackoffMs: 20_000,
@@ -203,26 +203,21 @@ export default function HostPage() {
             </p>
             <p className="mt-1 font-semibold text-[#3D2E34]">{q.text}</p>
             {q.hostNote && (
-              <p className="mt-3 rounded-xl border border-[#C4A574]/40 bg-[#C4A574]/15 px-3 py-2 text-sm font-semibold text-[#6F5A2E]">
-                Ведущему: {q.hostNote}
-              </p>
-            )}
-            {q.hint && (
-              <p className="mt-2 text-xs text-[#3D2E34]/60">
-                Подсказка игрокам: {q.hint}
+              <p className="mt-3 rounded-xl border border-[#C4A574]/50 bg-[#C4A574]/20 px-3 py-3 text-sm font-bold leading-snug text-[#5C4A22]">
+                {q.hostNote}
               </p>
             )}
             {q.note && (
-              <p className="mt-1 text-xs text-[#3D2E34]/55">{q.note}</p>
+              <p className="mt-2 text-xs text-[#3D2E34]/55">{q.note}</p>
             )}
-            {(q.noTimer || q.timeLimit === 0) && (
-              <p className="mt-2 text-xs font-semibold text-[#C47A8A]">
-                Без таймера — сами решаете, когда показать ответ
-              </p>
-            )}
-            {state?.showAnswer && (
+            {state?.showAnswer ? (
               <p className="mt-2 text-sm font-bold text-emerald-700">
-                Ответ: {formatCorrect(q.correct)}
+                Ответ на экране: {formatCorrect(q.correct)}
+              </p>
+            ) : (
+              <p className="mt-2 text-xs text-[#3D2E34]/45">
+                Ответ откроется сам, когда ответят все (кнопка «Показать
+                ответ» — для теста)
               </p>
             )}
             <p className="mt-2 text-xs text-[#3D2E34]/55">

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { applyAnswerPoints, toPublicState } from "@/lib/game";
+import { applyAnswerPoints, revealAnswer, toPublicState } from "@/lib/game";
 import {
   calculatePoints,
   getQuestion,
@@ -83,6 +83,15 @@ export async function POST(req: NextRequest) {
 
     if (correct && points > 0) {
       state = applyAnswerPoints(state, player.teamId, points);
+    }
+
+    // Когда ответили все — автоматически показываем правильный ответ
+    const playerCount = Object.keys(state.players).length;
+    const answersCount = Object.keys(state.answers).filter((k) =>
+      k.startsWith(`${qIndex}:`),
+    ).length;
+    if (playerCount > 0 && answersCount >= playerCount) {
+      state = revealAnswer(state);
     }
 
     await saveGame(state);

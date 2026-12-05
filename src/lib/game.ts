@@ -89,22 +89,23 @@ export function countAnswersForQuestion(
 }
 
 function getControls(state: GameState) {
-  const revealed =
-    state.phase === "reveal" || (state.phase === "question" && state.showAnswer);
+  // Ведущий может листать без «Показать ответ»
+  const inQuestionFlow =
+    state.phase === "question" || state.phase === "reveal";
   const atRoundIntro = state.phase === "round" && state.roundIntroIndex != null;
   const canStartRound = atRoundIntro;
   const canNextQuestion =
-    revealed &&
+    inQuestionFlow &&
     state.questionIndex >= 0 &&
     nextQuestionStaysInRound(state.questionIndex);
   const isLastOverall =
-    revealed &&
+    inQuestionFlow &&
     state.questionIndex >= 0 &&
     state.questionIndex >= questions.length - 1;
   const canNextRound =
     state.phase === "lobby"
       ? rounds.length > 0
-      : revealed &&
+      : inQuestionFlow &&
         state.questionIndex >= 0 &&
         isLastQuestionInRound(state.questionIndex) &&
         (getNextRoundAfterQuestion(state.questionIndex) != null || isLastOverall);

@@ -134,31 +134,31 @@ export type HostAction =
 export const TEAMS: Omit<Team, "score">[] = [
   {
     id: "scarlet",
-    name: "Алые",
+    name: "Бумеры — бабушки и дедушки (самые авторитетные)",
     color: "#C47A8A",
     accent: "#F3E1E6",
   },
   {
     id: "azure",
-    name: "Лазурные",
+    name: "Миллениалы (пережили 90-е)",
     color: "#6A8FB0",
     accent: "#E4EEF5",
   },
   {
     id: "emerald",
-    name: "Изумрудные",
+    name: "Зумеры (ниче не умеют)",
     color: "#6A9A86",
     accent: "#E2F0E9",
   },
   {
     id: "amber",
-    name: "Янтарные",
+    name: "Иксы (забытое поколение)",
     color: "#C4A574",
     accent: "#F3EBD8",
   },
 ];
 
 export const DEFAULT_TIME_LIMIT = 60;
-/** Реже опрашиваем — лучше для слабого мобильного интернета */
-export const POLL_INTERVAL_MS = 3000;
+/** Опрос состояния (~1 с — быстрее реакция на экране и у игроков) */
+export const POLL_INTERVAL_MS = 1000;
 export const GAME_KEY = "yubiley:game";
