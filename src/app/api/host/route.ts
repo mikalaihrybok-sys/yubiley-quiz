@@ -2,9 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import {
   adjustTeamScore,
   createInitialState,
+  goToNextRound,
   revealAnswer,
   setPhase,
   startNextQuestion,
+  startRound,
   toPublicState,
 } from "@/lib/game";
 import { HOST_SESSION_COOKIE, verifyHostSessionToken } from "@/lib/host-session";
@@ -29,6 +31,14 @@ export async function POST(req: NextRequest) {
         state = startNextQuestion(state);
         break;
       }
+      case "nextRound": {
+        state = goToNextRound(state);
+        break;
+      }
+      case "startRound": {
+        state = startRound(state);
+        break;
+      }
       case "reveal": {
         state = revealAnswer(state);
         break;
@@ -48,7 +58,7 @@ export async function POST(req: NextRequest) {
       }
       case "setPhase": {
         const phase = body.phase as GamePhase;
-        if (!["lobby", "question", "reveal", "finished"].includes(phase)) {
+        if (!["lobby", "round", "question", "reveal", "finished"].includes(phase)) {
           return NextResponse.json({ error: "Неверная фаза" }, { status: 400 });
         }
         state = setPhase(state, phase);

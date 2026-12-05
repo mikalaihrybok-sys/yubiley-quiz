@@ -1,6 +1,13 @@
 export type QuestionType = "choice" | "truefalse" | "number";
 
-export type GamePhase = "lobby" | "question" | "reveal" | "finished";
+export type GamePhase = "lobby" | "round" | "question" | "reveal" | "finished";
+
+export interface RoundIntroInfo {
+  index: number;
+  total: number;
+  id: string;
+  name: string;
+}
 
 export interface Question {
   id: string;
@@ -49,6 +56,8 @@ export interface GameState {
   questionStartedAt: number | null;
   timeLimit: number;
   showAnswer: boolean;
+  /** Какой раунд сейчас показываем на intro-экране */
+  roundIntroIndex: number | null;
   teams: Team[];
   players: Record<string, Player>;
   /** Ключ: `${questionIndex}:${playerId}` */
@@ -85,6 +94,11 @@ export interface PublicGameState {
   playerCount: number;
   question: PublicQuestion | null;
   answersCount: number;
+  roundIntro: RoundIntroInfo | null;
+  canNextQuestion: boolean;
+  canNextRound: boolean;
+  canStartRound: boolean;
+  canFinish: boolean;
   /** Ответы текущего игрока по вопросам (для /play) */
   myAnswer?: AnswerRecord | null;
   serverTime: number;
@@ -93,6 +107,8 @@ export interface PublicGameState {
 
 export type HostAction =
   | { action: "next" }
+  | { action: "nextRound" }
+  | { action: "startRound" }
   | { action: "reveal" }
   | { action: "reset" }
   | { action: "adjustScore"; teamId: string; delta: number }
@@ -102,26 +118,26 @@ export const TEAMS: Omit<Team, "score">[] = [
   {
     id: "scarlet",
     name: "Алые",
-    color: "#B85A5A",
-    accent: "#F3E4E4",
+    color: "#C47A8A",
+    accent: "#F3E1E6",
   },
   {
     id: "azure",
     name: "Лазурные",
-    color: "#4A7FA8",
-    accent: "#E2EEF6",
+    color: "#6A8FB0",
+    accent: "#E4EEF5",
   },
   {
     id: "emerald",
     name: "Изумрудные",
-    color: "#3F6F64",
-    accent: "#DCEAE5",
+    color: "#6A9A86",
+    accent: "#E2F0E9",
   },
   {
     id: "amber",
     name: "Янтарные",
-    color: "#B89A4E",
-    accent: "#F3EBD3",
+    color: "#C4A574",
+    accent: "#F3EBD8",
   },
 ];
 

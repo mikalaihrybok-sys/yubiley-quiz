@@ -1,4 +1,11 @@
 import { questions, getQuestion, getTimeLimit } from "./questions";
+import {
+  getNextRoundAfterQuestion,
+  getRoundByIndex,
+  isLastQuestionInRound,
+  nextQuestionStaysInRound,
+  rounds,
+} from "./rounds";
 import type {
   AnswerRecord,
   GamePhase,
@@ -6,6 +13,7 @@ import type {
   Player,
   PublicGameState,
   PublicQuestion,
+  RoundIntroInfo,
   Team,
 } from "./types";
 import { TEAMS } from "./types";
@@ -17,10 +25,23 @@ export function createInitialState(): GameState {
     questionStartedAt: null,
     timeLimit: 60,
     showAnswer: false,
+    roundIntroIndex: null,
     teams: TEAMS.map((t) => ({ ...t, score: 0 })),
     players: {},
     answers: {},
     updatedAt: Date.now(),
+  };
+}
+
+function toRoundIntro(index: number | null | undefined): RoundIntroInfo | null {
+  if (index == null) return null;
+  const round = getRoundByIndex(index);
+  if (!round) return null;
+  return {
+    index: round.index,
+    total: rounds.length,
+    id: round.id,
+    name: round.name,
   };
 }
 
@@ -62,21 +83,49 @@ export function countAnswersForQuestion(
   return Object.keys(state.answers).filter((k) => k.startsWith(prefix)).length;
 }
 
+function getControls(state: GameState) {
+  const revealed =
+    state.phase === "reveal" || (state.phase === "question" && state.showAnswer);
+  const atRoundIntro = state.phase === "round" && state.roundIntroIndex != null;
+  const canStartRound = atRoundIntro;
+  const canNextQuestion =
+    revealed &&
+    state.questionIndex >= 0 &&
+    nextQuestionStaysInRound(state.questionIndex);
+  const isLastOverall =
+    revealed &&
+    state.questionIndex >= 0 &&
+    state.questionIndex >= questions.length - 1;
+  const canNextRound =
+    state.phase === "lobby"
+      ? rounds.length > 0
+      : revealed &&
+        state.questionIndex >= 0 &&
+        isLastQuestionInRound(state.questionIndex) &&
+        (getNextRoundAfterQuestion(state.questionIndex) != null || isLastOverall);
+
+  return { canNextQuestion, canNextRound, canStartRound, canFinish: isLastOverall };
+}
+
 export function toPublicState(
   state: GameState,
   playerId?: string | null,
 ): PublicGameState {
-  const reveal = state.showAnswer || state.phase === "reveal" || state.phase === "finished";
+  const reveal =
+    state.showAnswer || state.phase === "reveal" || state.phase === "finished";
   const question =
-    state.questionIndex >= 0
+    state.questionIndex >= 0 &&
+    (state.phase === "question" || state.phase === "reveal" || state.phase === "finished")
       ? toPublicQuestion(state.questionIndex, reveal)
       : null;
 
   let myAnswer: AnswerRecord | null | undefined = undefined;
-  if (playerId) {
+  if (playerId && state.questionIndex >= 0) {
     const key = `${state.questionIndex}:${playerId}`;
     myAnswer = state.answers[key] ?? null;
   }
+
+  const controls = getControls(state);
 
   return {
     phase: state.phase,
@@ -89,16 +138,18 @@ export function toPublicState(
     playerCount: Object.keys(state.players).length,
     question,
     answersCount: countAnswersForQuestion(state, state.questionIndex),
+    roundIntro: state.phase === "round" ? toRoundIntro(state.roundIntroIndex) : null,
+    canNextQuestion: controls.canNextQuestion,
+    canNextRound: controls.canNextRound,
+    canStartRound: controls.canStartRound,
+    canFinish: controls.canFinish,
     myAnswer,
     serverTime: Date.now(),
     updatedAt: state.updatedAt,
   };
 }
 
-export function addPlayer(
-  state: GameState,
-  player: Player,
-): GameState {
+export function addPlayer(state: GameState, player: Player): GameState {
   return {
     ...state,
     players: {
@@ -108,28 +159,124 @@ export function addPlayer(
   };
 }
 
-export function startNextQuestion(state: GameState): GameState {
-  const nextIndex = state.questionIndex + 1;
+function startQuestionAt(state: GameState, index: number): GameState {
+  const q = getQuestion(index);
+  if (!q) {
+    return {
+      ...state,
+      phase: "finished",
+      questionStartedAt: null,
+      showAnswer: true,
+      roundIntroIndex: null,
+    };
+  }
 
+  return {
+    ...state,
+    phase: "question",
+    questionIndex: index,
+    questionStartedAt: Date.now(),
+    timeLimit: getTimeLimit(q),
+    showAnswer: false,
+    roundIntroIndex: null,
+  };
+}
+
+/** Следующий вопрос только внутри текущего раунда (или старт из round intro). */
+export function startNextQuestion(state: GameState): GameState {
+  if (state.phase === "round" && state.roundIntroIndex != null) {
+    return startRound(state);
+  }
+
+  if (state.phase === "finished") return state;
+
+  if (state.phase === "lobby") {
+    // Из лобби сначала показываем intro первого раунда
+    return beginRoundIntro(state, 0);
+  }
+
+  const nextIndex = state.questionIndex + 1;
   if (nextIndex >= questions.length) {
     return {
       ...state,
       phase: "finished",
-      questionIndex: questions.length - 1,
+      questionIndex: Math.max(0, questions.length - 1),
       questionStartedAt: null,
       showAnswer: true,
+      roundIntroIndex: null,
     };
   }
 
-  const q = getQuestion(nextIndex)!;
+  if (state.questionIndex >= 0 && !nextQuestionStaysInRound(state.questionIndex)) {
+    // Граница раунда — нужен nextRound, не silent switch
+    return state;
+  }
+
+  return startQuestionAt(state, nextIndex);
+}
+
+export function beginRoundIntro(state: GameState, roundIndex: number): GameState {
+  const round = getRoundByIndex(roundIndex);
+  if (!round) {
+    return {
+      ...state,
+      phase: "finished",
+      questionStartedAt: null,
+      showAnswer: true,
+      roundIntroIndex: null,
+    };
+  }
+
   return {
     ...state,
-    phase: "question",
-    questionIndex: nextIndex,
-    questionStartedAt: Date.now(),
-    timeLimit: getTimeLimit(q),
+    phase: "round",
+    roundIntroIndex: round.index,
+    questionStartedAt: null,
     showAnswer: false,
   };
+}
+
+/** Переход к intro следующего раунда (из лобби — к первому). */
+export function goToNextRound(state: GameState): GameState {
+  if (state.phase === "lobby") {
+    return beginRoundIntro(state, 0);
+  }
+
+  if (state.questionIndex < 0) {
+    return beginRoundIntro(state, 0);
+  }
+
+  if (!isLastQuestionInRound(state.questionIndex)) {
+    return state;
+  }
+
+  const next = getNextRoundAfterQuestion(state.questionIndex);
+  if (!next) {
+    return {
+      ...state,
+      phase: "finished",
+      questionStartedAt: null,
+      showAnswer: true,
+      roundIntroIndex: null,
+    };
+  }
+
+  return beginRoundIntro(state, next.index);
+}
+
+export function startRound(state: GameState): GameState {
+  const introIndex = state.roundIntroIndex ?? 0;
+  const round = getRoundByIndex(introIndex);
+  if (!round) {
+    return {
+      ...state,
+      phase: "finished",
+      questionStartedAt: null,
+      showAnswer: true,
+      roundIntroIndex: null,
+    };
+  }
+  return startQuestionAt(state, round.firstQuestionIndex);
 }
 
 export function revealAnswer(state: GameState): GameState {

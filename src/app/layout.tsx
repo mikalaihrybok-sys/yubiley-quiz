@@ -22,7 +22,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 1,
-  themeColor: "#3F6F64",
+  themeColor: "#C47A8A",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

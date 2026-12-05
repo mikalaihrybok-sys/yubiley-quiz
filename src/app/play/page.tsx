@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { BrandMark } from "@/components/BrandMark";
 import { FestiveBg } from "@/components/FestiveBg";
+import { RoundIntro } from "@/components/RoundIntro";
 import { Scoreboard } from "@/components/Scoreboard";
 import { TimerRing } from "@/components/TimerRing";
 import { useCountdown } from "@/hooks/useCountdown";
@@ -126,7 +128,7 @@ export default function PlayPage() {
   if (!ready || (loading && !state && player)) {
     return (
       <FestiveBg>
-        <div className="flex min-h-dvh items-center justify-center text-[#2A3D38]">
+        <div className="flex min-h-dvh items-center justify-center text-[#3D2E34]">
           Загрузка…
         </div>
       </FestiveBg>
@@ -137,45 +139,41 @@ export default function PlayPage() {
     return (
       <FestiveBg>
         <main className="safe-top mx-auto flex min-h-dvh w-full max-w-sm flex-col px-4 py-6 safe-bottom">
-          <p className="mb-1 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B89A4E]">
-            Юбилей Сашеньки
-          </p>
-          <h1 className="font-display mb-1 text-center text-[2.4rem] leading-tight text-[#2A3D38]">
-            Присоединиться
-          </h1>
-          <p className="mb-6 text-center text-sm text-[#2A3D38]/70">
-            Имя и команда — и можно играть
-          </p>
-          <form onSubmit={handleJoin} className="flex flex-col gap-5">
+          <div className="glass-strong ios-card festive-frame celebrate-pulse mb-5 px-4 py-5 text-center">
+            <BrandMark size="sm" />
+            <h2 className="mt-4 text-lg font-bold text-[#3D2E34]">Присоединиться</h2>
+            <p className="vibrancy mt-1 text-sm">Имя и команда — и можно играть</p>
+          </div>
+          <form onSubmit={handleJoin} className="glass ios-card flex flex-col gap-5 p-4">
             <label className="flex flex-col gap-2">
-              <span className="text-sm font-semibold text-[#2A3D38]">Ваше имя</span>
+              <span className="text-sm font-semibold text-[#3D2E34]">Ваше имя</span>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 maxLength={24}
                 required
                 placeholder="Например, Маша"
-                className="rounded-2xl border border-[#3F6F64]/20 bg-white/80 px-4 py-3.5 text-lg outline-none ring-[#B89A4E] focus:ring-2"
+                className="rounded-[18px] border border-white/60 bg-white/55 px-4 py-3.5 text-lg outline-none ring-[#C4A574]/40 backdrop-blur focus:ring-2"
               />
             </label>
 
             <fieldset>
-              <legend className="mb-3 text-sm font-semibold text-[#2A3D38]">
+              <legend className="mb-3 text-sm font-semibold text-[#3D2E34]">
                 Команда
               </legend>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-2.5">
                 {TEAMS.map((t) => (
                   <button
                     key={t.id}
                     type="button"
                     onClick={() => setTeamId(t.id)}
-                    className={`btn-press rounded-2xl border-2 px-3 py-4 text-base font-bold transition ${
+                    className={`btn-press min-h-14 rounded-[18px] border px-3 py-3.5 text-base font-bold transition ${
                       teamId === t.id
                         ? "scale-[1.02] shadow-md"
-                        : "border-transparent bg-white/60 opacity-80"
+                        : "glass-thin opacity-90"
                     }`}
                     style={{
-                      borderColor: teamId === t.id ? t.color : undefined,
+                      borderColor: teamId === t.id ? t.color : "transparent",
                       backgroundColor: teamId === t.id ? t.accent : undefined,
                       color: t.color,
                     }}
@@ -193,7 +191,7 @@ export default function PlayPage() {
             <button
               type="submit"
               disabled={joining || !name.trim()}
-              className="btn-press mt-2 rounded-2xl bg-[#3F6F64] py-4 text-lg font-bold text-white shadow-lg shadow-[#3F6F64]/25 disabled:opacity-50"
+              className="btn-press btn-primary touch-btn mt-1 py-4 text-lg disabled:opacity-50"
             >
               {joining ? "Входим…" : "В игру!"}
             </button>
@@ -210,7 +208,7 @@ export default function PlayPage() {
       <main className="safe-top mx-auto flex min-h-dvh w-full max-w-sm flex-col px-4 py-4 safe-bottom">
         <header className="mb-3 flex items-center justify-between gap-2">
           <div>
-            <p className="text-xs font-medium text-[#2A3D38]/60">Вы играете за</p>
+            <p className="text-xs font-medium text-[#3D2E34]/60">Вы играете за</p>
             <p className="font-bold" style={{ color: myTeam?.color }}>
               {myTeam?.name ?? "—"} · {player.name}
             </p>
@@ -218,14 +216,14 @@ export default function PlayPage() {
           <button
             type="button"
             onClick={leave}
-            className="text-xs font-semibold text-[#2A3D38]/50 underline"
+            className="text-xs font-semibold text-[#3D2E34]/50 underline"
           >
             Выйти
           </button>
         </header>
 
         {error && (
-          <p className="mb-3 rounded-xl bg-[#F3E4E4] px-3 py-2 text-sm text-danger">
+          <p className="mb-3 rounded-xl bg-[#F6E6E6] px-3 py-2 text-sm text-danger">
             {error}
           </p>
         )}
@@ -237,12 +235,24 @@ export default function PlayPage() {
 
         {state?.phase === "lobby" && (
           <section className="flex flex-1 flex-col items-center justify-center text-center">
-            <h2 className="font-display mb-3 text-4xl text-[#2A3D38]">Ожидание</h2>
-            <p className="mb-6 text-[#2A3D38]/75">
-              Ведущий скоро запустит первый вопрос. Игроков:{" "}
-              <strong>{state.playerCount}</strong>
-            </p>
+            <div className="glass-strong ios-card celebrate-pulse mb-5 w-full px-4 py-6">
+              <span className="festive-ribbon mb-3">Скоро старт</span>
+              <h2 className="font-display mb-2 text-4xl text-[#3D2E34]">Ожидание</h2>
+              <p className="vibrancy text-sm">
+                Ведущий скоро запустит первый вопрос. Игроков:{" "}
+                <strong className="text-ink">{state.playerCount}</strong>
+              </p>
+            </div>
             <div className="w-full">
+              <Scoreboard teams={state.teams} compact />
+            </div>
+          </section>
+        )}
+
+        {state?.phase === "round" && state.roundIntro && (
+          <section className="flex flex-1 flex-col">
+            <RoundIntro round={state.roundIntro} />
+            <div className="mt-4 w-full">
               <Scoreboard teams={state.teams} compact />
             </div>
           </section>
@@ -252,20 +262,18 @@ export default function PlayPage() {
           <section className="flex flex-1 flex-col">
             <div className="mb-4 flex items-start justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#B89A4E]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#C4A574]">
+                  {q.roundName ? `${q.roundName} · ` : ""}
                   Вопрос {q.index + 1} / {q.total}
-                  {q.roundIndex != null && q.roundTotal != null
-                    ? ` · Раунд ${q.roundIndex + 1}/${q.roundTotal}`
-                    : ""}
                 </p>
-                <p className="text-xs text-[#2A3D38]/55">до {q.points} баллов</p>
+                <p className="text-xs text-[#3D2E34]/55">до {q.points} баллов</p>
               </div>
               {state.phase === "question" && !state.showAnswer && (
                 <TimerRing remaining={remaining} total={state.timeLimit} />
               )}
             </div>
 
-            <h2 className="mb-4 text-[1.2rem] font-bold leading-snug text-[#2A3D38] sm:text-xl">
+            <h2 className="mb-4 text-[1.2rem] font-bold leading-snug text-[#3D2E34] sm:text-xl">
               {q.text}
             </h2>
 
@@ -280,10 +288,10 @@ export default function PlayPage() {
 
             {myAnswer ? (
               <div
-                className={`answer-pop mb-4 rounded-2xl border-2 px-4 py-5 text-center ${
+                className={`answer-pop glass ios-card mb-4 px-4 py-5 text-center ${
                   myAnswer.correct
-                    ? "border-emerald-400 bg-emerald-50"
-                    : "border-[#D7A8A8] bg-[#F8EEEE]"
+                    ? "border-[#8FBF9F]/60"
+                    : "border-[#E0B8B8]/70"
                 }`}
               >
                 <p className="text-2xl font-black">
@@ -298,20 +306,20 @@ export default function PlayPage() {
                   </p>
                 )}
                 {state.showAnswer && (
-                  <p className="mt-2 text-sm font-semibold text-[#2A3D38]">
+                  <p className="mt-2 text-sm font-semibold text-[#3D2E34]">
                     Правильный ответ: {formatCorrect(q.correct)}
                   </p>
                 )}
               </div>
             ) : state.showAnswer || state.phase === "reveal" ? (
-              <div className="answer-pop mb-4 rounded-2xl border-2 border-[#B89A4E] bg-[#F7F2E4] px-4 py-5 text-center">
-                <p className="text-sm font-semibold text-[#2A3D38]/70">
+              <div className="answer-pop glass ios-card mb-4 border-[#C4A574]/50 px-4 py-5 text-center">
+                <p className="text-sm font-semibold text-[#3D2E34]/70">
                   Правильный ответ
                 </p>
-                <p className="mt-1 text-2xl font-black text-[#2A3D38]">
+                <p className="mt-1 text-2xl font-black text-[#3D2E34]">
                   {formatCorrect(q.correct)}
                 </p>
-                <p className="mt-2 text-sm text-[#2A3D38]/60">Вы не успели ответить</p>
+                <p className="mt-2 text-sm text-[#3D2E34]/60">Вы не успели ответить</p>
               </div>
             ) : (
               <AnswerControls
@@ -325,7 +333,7 @@ export default function PlayPage() {
             )}
 
             <div className="mt-auto pt-4">
-              <p className="mb-2 text-center text-xs text-[#2A3D38]/50">
+              <p className="mb-2 text-center text-xs text-[#3D2E34]/50">
                 Ответов: {state.answersCount}
               </p>
               <Scoreboard teams={state.teams} compact />
@@ -335,10 +343,13 @@ export default function PlayPage() {
 
         {state?.phase === "finished" && (
           <section className="flex flex-1 flex-col items-center justify-center">
-            <h2 className="font-display mb-2 text-4xl text-[#2A3D38]">Финиш!</h2>
-            <p className="mb-6 text-center text-[#2A3D38]/75">
-              Спасибо за игру — вот итоговый рейтинг
-            </p>
+            <div className="glass-strong ios-card festive-frame celebrate-pulse mb-5 w-full px-4 py-6 text-center">
+              <span className="festive-ribbon mb-3">Поздравляем</span>
+              <h2 className="font-display mb-2 text-4xl text-[#3D2E34]">Финиш!</h2>
+              <p className="vibrancy text-sm">
+                Спасибо за игру — вот итоговый рейтинг
+              </p>
+            </div>
             <div className="w-full">
               <Scoreboard teams={state.teams} />
             </div>
@@ -367,10 +378,10 @@ function AnswerControls({
   if (type === "truefalse") {
     return (
       <div className="grid grid-cols-1 gap-3">
-        <BigButton disabled={locked} onClick={() => onSubmit(true)} color="#1B7A4A">
+        <BigButton disabled={locked} onClick={() => onSubmit(true)} color="#5A9A78">
           Верно
         </BigButton>
-        <BigButton disabled={locked} onClick={() => onSubmit(false)} color="#3F6F64">
+        <BigButton disabled={locked} onClick={() => onSubmit(false)} color="#C47A8A">
           Неверно
         </BigButton>
       </div>
@@ -394,11 +405,15 @@ function AnswerControls({
           onChange={(e) => setNumberInput(e.target.value)}
           disabled={locked}
           placeholder="Ваш ответ"
-          className="rounded-2xl border border-[#3F6F64]/25 bg-white/90 px-4 py-4 text-center text-2xl font-bold outline-none ring-[#B89A4E] focus:ring-2 disabled:opacity-50"
+          className="rounded-[18px] border border-white/60 bg-white/55 px-4 py-4 text-center text-2xl font-bold outline-none ring-[#C4A574]/40 backdrop-blur focus:ring-2 disabled:opacity-50"
         />
-        <BigButton type="submit" disabled={locked || !numberInput.trim()} color="#3F6F64">
+        <button
+          type="submit"
+          disabled={locked || !numberInput.trim()}
+          className="btn-press btn-primary touch-btn disabled:opacity-40"
+        >
           Ответить
-        </BigButton>
+        </button>
       </form>
     );
   }
@@ -410,7 +425,7 @@ function AnswerControls({
           key={opt}
           disabled={locked}
           onClick={() => onSubmit(opt)}
-          color="#2A3D38"
+          color="#3D2E34"
         >
           {opt}
         </BigButton>
@@ -437,8 +452,8 @@ function BigButton({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className="btn-press touch-btn min-h-14 w-full rounded-2xl px-4 py-4 text-[1.05rem] font-bold text-white shadow-md transition disabled:cursor-not-allowed disabled:opacity-40"
-      style={{ backgroundColor: color }}
+      className="btn-press touch-btn glass-strong min-h-14 w-full px-4 py-4 text-[1.05rem] font-bold shadow-md transition disabled:cursor-not-allowed disabled:opacity-40"
+      style={{ color, borderColor: `${color}33` }}
     >
       {children}
     </button>

@@ -1,30 +1,36 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/BrandMark";
 import { FestiveBg } from "@/components/FestiveBg";
 
 export default function HomePage() {
   return (
     <FestiveBg>
       <main className="safe-top mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center px-4 py-8 safe-bottom">
-        <p className="mb-2 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
-          Семейный праздник
-        </p>
-        <h1 className="font-display mb-3 text-center text-[2.75rem] leading-[1.05] text-ink sm:text-5xl">
-          Юбилей Сашеньки
-        </h1>
-        <p className="mb-8 text-center text-[15px] leading-relaxed text-ink-soft">
-          Командная викторина. Заходите с телефона и играйте вместе.
-        </p>
+        <div className="mb-4 flex justify-center">
+          <span className="festive-ribbon">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C4A574]" />
+            Сегодня особенный день
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C47A8A]" />
+          </span>
+        </div>
+
+        <div className="glass-strong ios-card festive-frame shine celebrate-pulse mb-7 px-5 py-8">
+          <BrandMark size="lg" />
+          <p className="vibrancy mt-4 text-center text-[15px] leading-relaxed">
+            Командная викторина. Заходите с телефона и играйте вместе.
+          </p>
+        </div>
 
         <div className="flex flex-col gap-3">
           <Link
             href="/play"
-            className="btn-press touch-btn bg-accent px-6 py-4 text-center text-lg text-white shadow-md shadow-[#3F6F64]/25 transition hover:bg-accent-deep"
+            className="btn-press btn-primary touch-btn px-6 py-4 text-center text-lg"
           >
             Играть
           </Link>
           <Link
             href="/screen"
-            className="btn-press touch-btn border border-ink/15 bg-white/70 px-6 py-4 text-center text-lg text-ink backdrop-blur transition hover:bg-white"
+            className="btn-press btn-secondary touch-btn px-6 py-4 text-center text-lg"
           >
             Экран зала
           </Link>

@@ -7,8 +7,8 @@ interface TimerRingProps {
 }
 
 export function TimerRing({ remaining, total, large = false }: TimerRingProps) {
-  const size = large ? 120 : 64;
-  const stroke = large ? 9 : 6;
+  const size = large ? 116 : 62;
+  const stroke = large ? 8 : 5;
   const r = (size - stroke) / 2;
   const c = 2 * Math.PI * r;
   const progress = total > 0 ? remaining / total : 0;
@@ -16,10 +16,10 @@ export function TimerRing({ remaining, total, large = false }: TimerRingProps) {
 
   return (
     <div
-      className={`relative inline-flex shrink-0 items-center justify-center ${
+      className={`glass relative inline-flex shrink-0 items-center justify-center rounded-full ${
         urgent ? "timer-pulse" : ""
       }`}
-      style={{ width: size, height: size }}
+      style={{ width: size + 10, height: size + 10 }}
     >
       <svg width={size} height={size} className="-rotate-90">
         <circle
@@ -27,7 +27,7 @@ export function TimerRing({ remaining, total, large = false }: TimerRingProps) {
           cy={size / 2}
           r={r}
           fill="none"
-          stroke="rgba(42,61,56,0.12)"
+          stroke="rgba(61,46,52,0.1)"
           strokeWidth={stroke}
         />
         <circle
@@ -35,7 +35,7 @@ export function TimerRing({ remaining, total, large = false }: TimerRingProps) {
           cy={size / 2}
           r={r}
           fill="none"
-          stroke={urgent ? "#B85A5A" : "#B89A4E"}
+          stroke={urgent ? "#C06B6B" : "#C4A574"}
           strokeWidth={stroke}
           strokeLinecap="round"
           strokeDasharray={c}
@@ -44,7 +44,7 @@ export function TimerRing({ remaining, total, large = false }: TimerRingProps) {
         />
       </svg>
       <span
-        className={`absolute tabular-nums font-black ${
+        className={`absolute tabular-nums font-black tracking-tight ${
           large ? "text-3xl" : "text-lg"
         } ${urgent ? "text-danger" : "text-ink"}`}
       >

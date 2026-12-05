@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BrandMark } from "@/components/BrandMark";
 import { FestiveBg } from "@/components/FestiveBg";
 import { Scoreboard } from "@/components/Scoreboard";
 import { useGamePoll } from "@/hooks/useGamePoll";
@@ -102,7 +103,7 @@ export default function HostPage() {
     return (
       <FestiveBg>
         <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col items-center justify-center px-5 py-10">
-          <p className="text-sm text-[#2A3D38]/70">Проверяем сессию ведущего…</p>
+          <p className="text-sm text-[#3D2E34]/70">Проверяем сессию ведущего…</p>
         </main>
       </FestiveBg>
     );
@@ -112,23 +113,21 @@ export default function HostPage() {
     return (
       <FestiveBg>
         <main className="safe-top mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center px-4 py-8 safe-bottom">
-          <p className="mb-1 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#B89A4E]">
-            Юбилей Сашеньки
-          </p>
-          <h1 className="font-display mb-2 text-center text-[2.4rem] text-[#2A3D38]">
-            Ведущий
-          </h1>
-          <p className="mb-6 text-center text-sm text-[#2A3D38]/70">
-            Введите PIN из переменной окружения HOST_PIN
-          </p>
-          <form onSubmit={handleLogin} className="flex flex-col gap-3">
+          <div className="glass-strong ios-card festive-frame celebrate-pulse mb-5 px-4 py-6 text-center">
+            <BrandMark size="sm" />
+            <h2 className="mt-4 text-lg font-bold text-[#3D2E34]">Пульт ведущего</h2>
+            <p className="vibrancy mt-1 text-sm">
+              Введите PIN из переменной окружения HOST_PIN
+            </p>
+          </div>
+          <form onSubmit={handleLogin} className="glass ios-card flex flex-col gap-3 p-4">
             <input
               type="password"
               inputMode="numeric"
               value={pin}
               onChange={(e) => setPin(e.target.value)}
               placeholder="PIN"
-              className="rounded-2xl border border-[#3F6F64]/25 bg-white/90 px-4 py-3.5 text-center text-xl tracking-[0.3em] outline-none ring-[#B89A4E] focus:ring-2"
+              className="rounded-[18px] border border-white/60 bg-white/55 px-4 py-3.5 text-center text-xl tracking-[0.3em] outline-none ring-[#C4A574]/40 backdrop-blur focus:ring-2"
               required
             />
             {message && (
@@ -137,7 +136,7 @@ export default function HostPage() {
             <button
               type="submit"
               disabled={busy || !pin}
-              className="btn-press rounded-2xl bg-[#2A3D38] py-3.5 font-bold text-white disabled:opacity-50"
+              className="btn-press btn-primary touch-btn disabled:opacity-50"
             >
               Войти
             </button>
@@ -151,93 +150,147 @@ export default function HostPage() {
   const phaseLabel =
     state?.phase === "lobby"
       ? "Лобби"
-      : state?.phase === "question"
-        ? "Вопрос"
-        : state?.phase === "reveal"
-          ? "Ответ показан"
-          : "Финиш";
+      : state?.phase === "round"
+        ? "Анонс раунда"
+        : state?.phase === "question"
+          ? "Вопрос"
+          : state?.phase === "reveal"
+            ? "Ответ показан"
+            : "Финиш";
 
   return (
     <FestiveBg>
       <main className="safe-top mx-auto flex min-h-dvh w-full max-w-md flex-col px-4 py-5 safe-bottom">
         <header className="mb-4 flex items-center justify-between">
           <div>
-            <h1 className="font-display text-[2rem] text-[#2A3D38]">Пульт</h1>
-            <p className="text-sm text-[#2A3D38]/65">Фаза: {phaseLabel}</p>
+            <h1 className="font-display text-[2rem] text-[#3D2E34]">Пульт</h1>
+            <p className="text-sm text-[#3D2E34]/65">Фаза: {phaseLabel}</p>
           </div>
           <button
             type="button"
             onClick={logout}
-            className="text-xs font-semibold text-[#2A3D38]/50 underline"
+            className="text-xs font-semibold text-[#3D2E34]/50 underline"
           >
             Выйти
           </button>
         </header>
 
         {(error || message) && (
-          <p className="mb-3 rounded-xl bg-[#F3E4E4] px-3 py-2 text-sm text-danger">
+          <p className="mb-3 rounded-xl bg-[#F6E6E6] px-3 py-2 text-sm text-danger">
             {message || error}
           </p>
         )}
 
-        {q && (
-          <div className="mb-4 rounded-2xl border border-white/50 bg-white/70 p-4 backdrop-blur">
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#B89A4E]">
-              Вопрос {(q.index ?? 0) + 1} / {q.total}
-              {q.roundIndex != null && q.roundTotal != null
-                ? ` · Раунд ${q.roundIndex + 1}/${q.roundTotal}`
-                : ""}
+        {state?.phase === "round" && state.roundIntro && (
+          <div className="glass ios-card celebrate-pulse mb-4 p-4 text-center">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#C4A574]">
+              Раунд {state.roundIntro.index + 1} / {state.roundIntro.total}
             </p>
-            <p className="mt-1 font-semibold text-[#2A3D38]">{q.text}</p>
+            <p className="mt-2 font-display text-3xl text-[#3D2E34]">
+              {state.roundIntro.name}
+            </p>
+            <p className="mt-2 text-sm text-[#3D2E34]/65">
+              На экране идёт анимация перехода. Нажмите «Начать раунд».
+            </p>
+          </div>
+        )}
+
+        {q && (state?.phase === "question" || state?.phase === "reveal") && (
+          <div className="glass ios-card mb-4 p-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#C4A574]">
+              Вопрос {(q.index ?? 0) + 1} / {q.total}
+              {q.roundName ? ` · ${q.roundName}` : ""}
+            </p>
+            <p className="mt-1 font-semibold text-[#3D2E34]">{q.text}</p>
             {state?.showAnswer && (
               <p className="mt-2 text-sm font-bold text-emerald-700">
                 Ответ: {formatCorrect(q.correct)}
               </p>
             )}
-            <p className="mt-2 text-xs text-[#2A3D38]/55">
+            <p className="mt-2 text-xs text-[#3D2E34]/55">
               Ответов от игроков: {state?.answersCount ?? 0} · Игроков:{" "}
               {state?.playerCount ?? 0}
             </p>
+            {state?.canFinish ? (
+              <p className="mt-3 rounded-xl bg-[#C47A8A]/12 px-3 py-2 text-sm font-semibold text-[#C47A8A]">
+                Это финальный вопрос — нажмите «Завершить игру»
+              </p>
+            ) : state?.canNextRound ? (
+              <p className="mt-3 rounded-xl bg-[#C47A8A]/12 px-3 py-2 text-sm font-semibold text-[#C47A8A]">
+                Это последний вопрос раунда — дальше «Следующий раунд»
+              </p>
+            ) : null}
           </div>
         )}
 
         {!q && state?.phase === "lobby" && (
-          <div className="mb-4 rounded-2xl bg-white/70 p-4 text-center text-sm text-[#2A3D38]/75">
+          <div className="mb-4 rounded-2xl bg-white/70 p-4 text-center text-sm text-[#3D2E34]/75">
             Игроков онлайн: <strong>{state.playerCount}</strong>. Нажмите
-            «Следующий вопрос», чтобы начать.
+            «Следующий раунд», чтобы объявить первый этап.
           </div>
         )}
 
         <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <button
-            type="button"
-            disabled={busy || state?.phase === "finished"}
-            onClick={() => hostAction("next")}
-            className="btn-press rounded-2xl bg-[#3F6F64] py-4 text-base font-bold text-white shadow-md disabled:opacity-40"
-          >
-            Следующий вопрос
-          </button>
-          <button
-            type="button"
-            disabled={busy || state?.phase !== "question" || !!state?.showAnswer}
-            onClick={() => hostAction("reveal")}
-            className="btn-press rounded-2xl bg-[#B89A4E] py-4 text-base font-bold text-[#2A3D38] shadow-md disabled:opacity-40"
-          >
-            Показать ответ
-          </button>
+          {state?.canStartRound ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => hostAction("startRound")}
+              className="btn-press btn-primary touch-btn py-4 text-base disabled:opacity-40 sm:col-span-2"
+            >
+              Начать раунд
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                disabled={busy || !state?.canNextQuestion}
+                onClick={() => hostAction("next")}
+                className="btn-press btn-primary touch-btn py-4 text-base disabled:opacity-40"
+              >
+                Следующий вопрос
+              </button>
+              <button
+                type="button"
+                disabled={
+                  busy || state?.phase !== "question" || !!state?.showAnswer
+                }
+                onClick={() => hostAction("reveal")}
+                className="btn-press btn-secondary touch-btn py-4 text-base disabled:opacity-40"
+              >
+                Показать ответ
+              </button>
+              <button
+                type="button"
+                disabled={busy || !state?.canNextRound}
+                onClick={() => hostAction("nextRound")}
+                className={`btn-press touch-btn py-4 text-base sm:col-span-2 disabled:opacity-40 ${
+                  state?.canNextRound
+                    ? "bg-gradient-to-b from-[#D4B56A] to-[#C4A574] font-bold text-[#3D2E34] shadow-md"
+                    : "btn-secondary"
+                }`}
+              >
+                {state?.phase === "lobby"
+                  ? "Начать игру / раунд 1"
+                  : state?.canFinish
+                    ? "Завершить игру"
+                    : "Следующий раунд"}
+              </button>
+            </>
+          )}
           <button
             type="button"
             disabled={busy}
             onClick={() => {
               if (confirm("Сбросить игру полностью?")) hostAction("reset");
             }}
-            className="btn-press rounded-2xl border-2 border-[#2A3D38]/25 bg-white/80 py-3 text-sm font-bold text-[#2A3D38] sm:col-span-2"
+            className="btn-press rounded-2xl border-2 border-[#3D2E34]/25 bg-white/80 py-3 text-sm font-bold text-[#3D2E34] sm:col-span-2"
           >
             Сбросить игру
           </button>
         </div>
 
-        <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#2A3D38]/70">
+        <h2 className="mb-3 text-sm font-bold uppercase tracking-wider text-[#3D2E34]/70">
           Баллы команд
         </h2>
         <div className="mb-4 space-y-3">
@@ -252,7 +305,7 @@ export default function HostPage() {
               >
                 {team.name}
               </span>
-              <span className="flex-1 tabular-nums font-black text-[#2A3D38]">
+              <span className="flex-1 tabular-nums font-black text-[#3D2E34]">
                 {team.score}
               </span>
               <button
@@ -261,7 +314,7 @@ export default function HostPage() {
                 onClick={() =>
                   hostAction("adjustScore", { teamId: team.id, delta: -100 })
                 }
-                className="h-10 w-10 rounded-xl bg-[#2A3D38]/10 text-lg font-bold"
+                className="h-10 w-10 rounded-xl bg-[#3D2E34]/10 text-lg font-bold"
               >
                 −
               </button>
@@ -271,7 +324,7 @@ export default function HostPage() {
                 onClick={() =>
                   hostAction("adjustScore", { teamId: team.id, delta: 100 })
                 }
-                className="h-10 w-10 rounded-xl bg-[#2A3D38]/10 text-lg font-bold"
+                className="h-10 w-10 rounded-xl bg-[#3D2E34]/10 text-lg font-bold"
               >
                 +
               </button>

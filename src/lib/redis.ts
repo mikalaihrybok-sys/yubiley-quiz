@@ -24,18 +24,26 @@ export function hasRedisConfig(): boolean {
   return getRedis() !== null;
 }
 
+function normalizeGame(data: GameState): GameState {
+  return {
+    ...createInitialState(),
+    ...data,
+    roundIntroIndex: data.roundIntroIndex ?? null,
+  };
+}
+
 export async function loadGame(): Promise<GameState> {
   const redis = getRedis();
   if (redis) {
     const data = await redis.get<GameState>(GAME_KEY);
-    if (data) return data;
+    if (data) return normalizeGame(data);
     const initial = createInitialState();
     await redis.set(GAME_KEY, initial);
     return initial;
   }
 
   const existing = memoryStore.get(GAME_KEY);
-  if (existing) return existing;
+  if (existing) return normalizeGame(existing);
   const initial = createInitialState();
   memoryStore.set(GAME_KEY, initial);
   return initial;
